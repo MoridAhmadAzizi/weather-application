@@ -14,6 +14,7 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   int _currentPageIndex = 0;
+  final _visitedPages = {0};
 
   final _icons = const [
     [Icons.home_outlined, Icons.home],
@@ -21,11 +22,21 @@ class _HomeScreenState extends State<HomeScreen> {
     [Icons.wb_sunny_outlined, Icons.wb_sunny],
   ];
 
-  final _screens = [WeatherScreen(), SearchScreen(), ForecastScreen()];
+  final _screens = const [WeatherScreen(), SearchScreen(), ForecastScreen()];
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: _screens[_currentPageIndex],
+      body: IndexedStack(
+        index: _currentPageIndex,
+        children: List.generate(_screens.length, (index) {
+          return TickerMode(
+            enabled: index == _currentPageIndex,
+            child: _visitedPages.contains(index)
+                ? _screens[index]
+                : const SizedBox.shrink(),
+          );
+        }),
+      ),
       bottomNavigationBar: Container(
         color: AppColors.secondaryBlack,
         child: SafeArea(
@@ -47,7 +58,10 @@ class _HomeScreenState extends State<HomeScreen> {
                     icon: _icons[index][0],
                     selectedIcon: _icons[index][1],
                     isSelected: index == _currentPageIndex,
-                    onTap: () => setState(() => _currentPageIndex = index),
+                    onTap: () => setState(() {
+                      _currentPageIndex = index;
+                      _visitedPages.add(index);
+                    }),
                   );
                 }),
               ),
