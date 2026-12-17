@@ -51,6 +51,8 @@ class FamousCityTile extends ConsumerWidget {
                     Image.asset(
                       width: 50,
                       getWeatherIcon(weatherCode: weather.weather[0].id),
+                      cacheWidth: (50 * MediaQuery.devicePixelRatioOf(context))
+                          .ceil(),
                     ),
                   ],
                 ),

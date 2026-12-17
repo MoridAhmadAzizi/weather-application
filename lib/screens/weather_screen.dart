@@ -39,6 +39,8 @@ class WeatherScreen extends ConsumerWidget {
                   height: 260,
                   child: Image.asset(
                     'assets/icons/${weather.weather[0].icon.replaceAll('n', 'd')}.png',
+                    cacheHeight: (260 * MediaQuery.devicePixelRatioOf(context))
+                        .ceil(),
                   ),
                 ),
                 SizedBox(height: 40),

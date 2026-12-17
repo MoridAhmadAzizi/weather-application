@@ -81,7 +81,11 @@ class WeeklyWeatherTile extends StatelessWidget {
             color: AppColors.white,
             superScriptColor: AppColors.grey,
           ),
-          Image.asset(icon, width: 60),
+          Image.asset(
+            icon,
+            width: 60,
+            cacheWidth: (60 * MediaQuery.devicePixelRatioOf(context)).ceil(),
+          ),
         ],
       ),
     );
