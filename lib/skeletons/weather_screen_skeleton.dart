@@ -7,7 +7,9 @@ import 'package:weather_application/views/gradient_container.dart';
 import 'package:weather_application/views/weather_info.dart';
 
 class WeatherScreenSkeleton extends StatelessWidget {
-  const WeatherScreenSkeleton({super.key});
+  const WeatherScreenSkeleton({super.key, this.onRefresh});
+
+  final Future<void> Function()? onRefresh;
 
   @override
   Widget build(BuildContext context) {
@@ -17,6 +19,7 @@ class WeatherScreenSkeleton extends StatelessWidget {
         highlightColor: AppColors.skeletonHighlight,
       ),
       child: GradientContainer(
+        onRefresh: onRefresh,
         children: [
           Column(
             crossAxisAlignment: CrossAxisAlignment.center,
@@ -42,9 +45,7 @@ class WeatherScreenSkeleton extends StatelessWidget {
           const SizedBox(height: 40),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text('Today', style: TextStyles.h2),
-            ],
+            children: [Text('Today', style: TextStyles.h2)],
           ),
           const SizedBox(height: 15),
           const HourlyForecastSkeleton(),

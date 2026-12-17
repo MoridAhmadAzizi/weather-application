@@ -20,7 +20,6 @@ class HourlyForecastView extends ConsumerWidget {
           height: 100,
           child: ListView.builder(
             itemCount: hourlyWeather.list.length,
-            shrinkWrap: true,
             scrollDirection: Axis.horizontal,
             itemBuilder: (context, index) {
               final weather = hourlyWeather.list[index];

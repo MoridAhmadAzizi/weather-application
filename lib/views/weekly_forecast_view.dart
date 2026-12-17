@@ -16,11 +16,10 @@ class WeeklyForecastView extends ConsumerWidget {
     final weeklyForecastData = ref.watch(weeklyWeatherProvider);
     return weeklyForecastData.when(
       data: (weeklyWeather) {
-        return ListView.builder(
-          itemCount: weeklyWeather.daily.weatherCode.length,
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          itemBuilder: (context, index) {
+        return Column(
+          children: List.generate(weeklyWeather.daily.weatherCode.length, (
+            index,
+          ) {
             final dayOfWeek = DateTime.parse(
               weeklyWeather.daily.time[index],
             ).dayOfWeek;
@@ -34,7 +33,7 @@ class WeeklyForecastView extends ConsumerWidget {
               temp: temp.toInt(),
               icon: getWeatherIcon2(icon),
             );
-          },
+          }),
         );
       },
       error: (error, stackTrace) => Center(child: Text(error.toString())),
@@ -82,7 +81,7 @@ class WeeklyWeatherTile extends StatelessWidget {
             color: AppColors.white,
             superScriptColor: AppColors.grey,
           ),
-          Image.asset(icon, width: 60 ,),
+          Image.asset(icon, width: 60),
         ],
       ),
     );

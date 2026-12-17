@@ -13,18 +13,15 @@ class WeeklyForecastSkeleton extends StatelessWidget {
         baseColor: AppColors.skeletonHighlight,
         highlightColor: AppColors.lightBlue,
       ),
-      child: ListView.builder(
-        itemCount: 7, // one fake tile per day
-        shrinkWrap: true,
-        physics: const NeverScrollableScrollPhysics(),
-        itemBuilder: (context, index) {
+      child: Column(
+        children: List.generate(7, (index) {
           return const WeeklyWeatherTile(
             day: 'Monday',
             date: '2026-10-31',
             temp: 20,
-            icon: 'assets/icons/01d.png', 
+            icon: 'assets/icons/01d.png',
           );
-        },
+        }),
       ),
     );
   }

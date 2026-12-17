@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:weather_application/constants/app_colors.dart';
+import 'package:weather_application/models/famous_city.dart';
 import 'package:weather_application/providers/get_weather_by_city_provider.dart';
 import 'package:weather_application/views/famous_cities_view.dart';
 import 'package:weather_application/views/gradient_container.dart';
@@ -68,6 +69,15 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: GradientContainer(
+        onRefresh: () async {
+          final cities = _searchedCity.isEmpty
+              ? famousCities.map((city) => city.name)
+              : [_searchedCity];
+          await Future.wait([
+            for (final city in cities)
+              ref.refresh(getWeatherByCityProvider(city).future),
+          ]);
+        },
         children: [
           const SearchHeader(),
           const SizedBox(height: 40),
@@ -99,7 +109,6 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
     );
   }
 }
-
 
 class LocationIcon extends StatelessWidget {
   const LocationIcon({super.key, required this.onTap});

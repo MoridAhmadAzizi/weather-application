@@ -6,7 +6,6 @@ import 'package:weather_application/skeletons/famous_cities_skeleton.dart';
 import 'package:weather_application/views/error_view.dart';
 import 'package:weather_application/widgets/famous_city_tile.dart';
 
-// Shows the result for one searched city: loading, error or the city tile
 class SearchResultView extends ConsumerWidget {
   const SearchResultView({
     super.key,
@@ -43,11 +42,10 @@ class SearchResultView extends ConsumerWidget {
         onTap: () {
           Navigator.of(context).push(
             MaterialPageRoute(
-              builder: (_) => WeatherDetailScreen(cityName: weather.name),
+              builder: (_) => WeatherDetailScreen(cityName: city),
             ),
           );
         },
-        // Use the typed city so the cached result is reused (no second request)
         child: FamousCityTile(index: 0, city: city),
       ),
     );

@@ -2,13 +2,22 @@ import 'package:flutter/material.dart';
 import 'package:weather_application/constants/app_colors.dart';
 
 class GradientContainer extends StatelessWidget {
-  const GradientContainer({super.key, required this.children});
+  const GradientContainer({super.key, required this.children, this.onRefresh});
 
   final List<Widget> children;
+  final Future<void> Function()? onRefresh;
 
   @override
   Widget build(BuildContext context) {
     final screenSize = MediaQuery.of(context).size;
+    final scrollView = SingleChildScrollView(
+      primary: false,
+      physics: const AlwaysScrollableScrollPhysics(),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: children,
+      ),
+    );
     return SafeArea(
       child: Container(
         height: screenSize.height,
@@ -38,9 +47,16 @@ class GradientContainer extends StatelessWidget {
         ),
         child: Padding(
           padding: const EdgeInsets.only(left: 24.0, right: 24.0, top: 36.0),
-          child: CustomScrollView(
-            slivers: [SliverList(delegate: SliverChildListDelegate(children))],
-          ),
+          child: onRefresh == null
+              ? scrollView
+              : RefreshIndicator(
+                  onRefresh: () async {
+                    try {
+                      await onRefresh!();
+                    } catch (_) {}
+                  },
+                  child: scrollView,
+                ),
         ),
       ),
     );
