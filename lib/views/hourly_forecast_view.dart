@@ -73,7 +73,12 @@ class HourlyForecastTile extends StatelessWidget {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Image.asset(getWeatherIcon(weatherCode: id), width: 50),
+              Image.asset(
+                getWeatherIcon(weatherCode: id),
+                width: 50,
+                cacheWidth: (50 * MediaQuery.devicePixelRatioOf(context))
+                    .ceil(),
+              ),
               const SizedBox(width: 10),
               Column(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,

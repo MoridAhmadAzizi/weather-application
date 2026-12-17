@@ -13,9 +13,11 @@ class GradientContainer extends StatelessWidget {
     final scrollView = SingleChildScrollView(
       primary: false,
       physics: const AlwaysScrollableScrollPhysics(),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: children,
+      child: RepaintBoundary(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: children,
+        ),
       ),
     );
     return SafeArea(
